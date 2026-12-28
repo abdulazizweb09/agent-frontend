@@ -1,10 +1,10 @@
-import { defineConfig} from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig(() => {
-  // const env = loadEnv(mode, process.cwd(), '');
-  const apiTarget =  'https://flood-partial-gorilla.abasthan.app/';
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const apiTarget = env.VITE_API_URL || 'http://localhost:8000';
   const wsTarget = apiTarget.replace('http', 'ws');
   return {
     plugins: [react(), tailwindcss()],
