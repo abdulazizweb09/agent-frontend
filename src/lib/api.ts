@@ -1,7 +1,12 @@
 import axios from 'axios';
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+// Backend origin. Empty = same origin (Nginx proxy on the frontend server).
+// On Vercel set VITE_API_URL=https://your-backend-domain at build time.
+const rawBase = ((import.meta.env.VITE_API_URL as string | undefined) || '').trim();
+export const API_BASE = rawBase.replace(/\/+$/, '');
+
+const api = axios.create({ baseURL: `${API_BASE}/api` });
 
 interface RetryConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
@@ -14,7 +19,7 @@ export async function refreshAccessToken(): Promise<string> {
     const refresh = localStorage.getItem('refresh_token');
     if (!refresh) throw new Error('No refresh token');
     refreshPromise = axios
-      .post('/api/auth/token/refresh/', { refresh })
+      .post(`${API_BASE}/api/auth/token/refresh/`, { refresh })
       .then((res) => {
         const access = res.data.access as string;
         localStorage.setItem('access_token', access);
@@ -92,7 +97,7 @@ export async function streamSSE(
   onEvent: (event: SSEEvent) => void,
   signal?: AbortSignal
 ): Promise<void> {
-  let response = await fetch(`/api${path}`, {
+  let response = await fetch(`${API_BASE}/api${path}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -104,7 +109,7 @@ export async function streamSSE(
   if (response.status === 401) {
     try {
       const token = await refreshAccessToken();
-      response = await fetch(`/api${path}`, {
+      response = await fetch(`${API_BASE}/api${path}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify(body),
