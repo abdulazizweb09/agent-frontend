@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Copy, Play, RefreshCw, Send, Terminal, Webhook } from 'lucide-react';
-import api, { apiError } from '../lib/api';
+import api, { apiError, API_BASE } from '../lib/api';
 import {
   Badge,
   Button,
@@ -211,9 +211,9 @@ export default function ApiExplorer() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <a href="/api/docs/" target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted hover:text-fg">Swagger UI</a>
-          <a href="/api/redoc/" target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted hover:text-fg">ReDoc</a>
-          <a href="/api/schema/" target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted hover:text-fg">OpenAPI schema</a>
+          <a href={`${API_BASE}/api/docs/`} target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted hover:text-fg">Swagger UI</a>
+          <a href={`${API_BASE}/api/redoc/`} target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted hover:text-fg">ReDoc</a>
+          <a href={`${API_BASE}/api/schema/`} target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted hover:text-fg">OpenAPI schema</a>
           <Button variant="outline" size="sm" icon={<RefreshCw className="h-3.5 w-3.5" />} onClick={() => refetch()}>Refresh</Button>
         </div>
       </div>

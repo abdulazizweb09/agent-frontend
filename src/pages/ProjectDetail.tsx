@@ -21,7 +21,7 @@ import {
   Terminal,
   XCircle,
 } from 'lucide-react';
-import api, { apiError } from '../lib/api';
+import api, { apiError, API_BASE } from '../lib/api';
 import {
   Badge,
   Breadcrumb,
@@ -168,7 +168,8 @@ export default function ProjectDetail() {
     function connect() {
       const token = localStorage.getItem('access_token') || '';
       const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-      const ws = new WebSocket(`${proto}://${window.location.host}/ws/projects/${id}/?token=${encodeURIComponent(token)}`);
+      const wsBase = API_BASE ? API_BASE.replace(/^http/, 'ws') : `${proto}://${window.location.host}`;
+      const ws = new WebSocket(`${wsBase}/ws/projects/${id}/?token=${encodeURIComponent(token)}`);
       wsRef.current = ws;
       ws.onopen = () => {
         retry = 0;

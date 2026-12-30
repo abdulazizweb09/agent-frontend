@@ -22,7 +22,7 @@ import {
   Workflow,
   Zap,
 } from 'lucide-react';
-import api from '../lib/api';
+import api, { API_BASE } from '../lib/api';
 import { useThemeStore } from '../lib/theme';
 import { Badge, Button, Card, cn } from '../components/ui';
 
@@ -435,7 +435,7 @@ export default function Landing() {
           <div className="flex items-center gap-5">
             <a href="#features" className="hover:text-fg">Features</a>
             <a href="#pricing" className="hover:text-fg">Pricing</a>
-            <a href="/api/docs/" target="_blank" rel="noreferrer" className="hover:text-fg">API Docs</a>
+            <a href={`${API_BASE}/api/docs/`} target="_blank" rel="noreferrer" className="hover:text-fg">API Docs</a>
             <Link to="/login" className="hover:text-fg">Sign in</Link>
           </div>
           <span>© {new Date().getFullYear()} Multi-AI Builder. All rights reserved.</span>

@@ -19,7 +19,7 @@ import {
   User,
   X,
 } from 'lucide-react';
-import api from '../lib/api';
+import api, { API_BASE } from '../lib/api';
 import { useThemeStore } from '../lib/theme';
 import { isAdminUser, useAuthStore } from '../stores/authStore';
 import { Avatar, Badge, cn, Dropdown, IconButton } from './ui';
@@ -180,7 +180,7 @@ export default function Layout() {
         )}
         <div className="px-3 pb-1.5 pt-4 text-[10px] font-semibold uppercase tracking-wider text-muted">Developer</div>
         <a
-          href="/api/docs/"
+          href={`${API_BASE}/api/docs/`}
           target="_blank"
           rel="noreferrer"
           onClick={() => setMobileOpen(false)}
